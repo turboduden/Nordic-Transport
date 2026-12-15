@@ -73,3 +73,17 @@ jobs:
       run: |
         cd build
         ctest --timeout 120
+
+    - name: Package Nordic Transport
+      shell: bash
+      run: |
+        cmake --install build --prefix "$PWD/Nordic-Transport"
+        mkdir -p Nordic-Transport/baseset
+        cp -r "C:/Users/Public/Documents/OpenTTD/baseset/." Nordic-Transport/baseset/
+
+    - name: Upload Nordic Transport
+      uses: actions/upload-artifact@v4
+      with:
+        name: Nordic-Transport-Windows-${{ inputs.arch }}
+        path: Nordic-Transport/
+        if-no-files-found: error
