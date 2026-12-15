@@ -253,7 +253,7 @@ struct MainWindow : Window
 		this->DrawWidgets();
 		if (_game_mode == GameMode::Menu) {
 			static const std::initializer_list<SpriteID> title_sprites = {SPR_OTTD_O, SPR_OTTD_P, SPR_OTTD_E, SPR_OTTD_N, SPR_OTTD_T, SPR_OTTD_T, SPR_OTTD_D};
-			uint letter_spacing = ScaleGUITrad(10);
+uint letter_spacing = ScaleGUITrad(10);
 			            DrawString(0, this->width - 1,
                 ScaleGUITrad(50),
                 STR_INTRO_CAPTION,
